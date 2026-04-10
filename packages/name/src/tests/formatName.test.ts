@@ -114,6 +114,39 @@ describe('#formatName()', () => {
     ).toBe('last');
   });
 
+  it('returns familyName only, for top-level zh locale', () => {
+    const name = {givenName: 'first', familyName: 'last'};
+    const locale = 'zh';
+    expect(
+      formatName({
+        name,
+        locale,
+      }),
+    ).toBe('last');
+  });
+
+  it('returns custom name for a POSIX-style Japanese locale', () => {
+    const name = {givenName: 'first', familyName: 'last'};
+    const locale = 'ja_JP';
+    expect(
+      formatName({
+        name,
+        locale,
+      }),
+    ).toBe('last様');
+  });
+
+  it('returns custom name for a mixed-case Korean locale', () => {
+    const name = {givenName: 'first', familyName: 'last'};
+    const locale = 'KO-kr';
+    expect(
+      formatName({
+        name,
+        locale,
+      }),
+    ).toBe('last');
+  });
+
   it('returns only the givenName when familyName is missing using full', () => {
     const locale = 'en-CA';
     const options = {full: true};
