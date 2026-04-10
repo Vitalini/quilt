@@ -135,7 +135,7 @@ export function format(
   return fmtStr.replace(ALL_TOKENS_REGEX, (token: Token) => {
     const {type, options, extraTransform} = TOKEN_MAP[token];
 
-    const timeUnit = Intl.DateTimeFormat(locale, {
+    const timeUnit = memoizedGetDateTimeFormat(locale, {
       timeZone,
       ...options,
     })
